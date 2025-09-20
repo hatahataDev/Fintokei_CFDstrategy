@@ -1,0 +1,44 @@
+# 実行時設定（デフォルトは本ファイルを読み込み、コマンドライン引数は基本的に不要）
+
+# 入力データ
+data:
+  csv_path: data/nasdaq100_yen_based_hourly.csv
+
+# シミュレーション設定
+simulation:
+  # AMOUNT_SIZE の開始値と終了値、刻み幅（開始〜終了を含む範囲を生成）
+  amount_start: 0.20
+  amount_end: 0.50
+  amount_step: 0.10
+
+  # 年ごとに抽出する開始日のサンプル数
+  samples_per_year: 150
+
+  # 乱数シード（未指定の場合は null）
+  seed: null
+
+  # 画像表示（GUI）を使うか。false の場合はヘッドレス（保存のみ）
+  gui: false
+
+  # 出力先ディレクトリ
+  result_dir: ./result
+
+# トレード関連パラメータ
+trading:
+  initial_balance: 50000000        # 初期資産(円)
+  basic_lot_size_fintokei: 21      # 1数量で NASDAQ_JPY が1円動くと何円の損益か（倍率)
+  #例) Fintokeiでは、0.38数量で、21544[USD]で買いポジションを持ち21543[USD]で決済したところ、1200円の損が出た。（実測値）
+  # その場合、basic_lot_size_fintokei = 1200 / 0.38 = 3157.894736842105
+  # 1数量で1[USD]で動くと3157.894736842105円の損益なので、1数量で一円動くと3147/150 = 20.98 円の損益になる
+  # つまり、basic_lot_size_fintokei = 20.98
+
+  # 閾値（比率指定）
+  bankruptcy_drawdown_rate: 0.10   # 10% ドローダウンで破産とみなす
+  profit_target_rate: 0.14         # 14% 利確
+
+  # 時間足設定
+  hours_per_bar: 1
+
+  # インクリメント条件
+  days_required_for_increment_goal: 6
+  increment_rate_target: 0.005

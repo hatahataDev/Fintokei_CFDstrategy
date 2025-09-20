@@ -1,0 +1,8 @@
+.DS_Store
+.ipynb_checkpoints/*
+result/*.png
+result/*.log
+result/.ipynb_checkpoints/*
+__pycache__/*
+simulation/__pycache__/*
+data/*.csv
