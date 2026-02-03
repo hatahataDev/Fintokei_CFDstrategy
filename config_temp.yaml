@@ -1,0 +1,18 @@
+data:
+  csv_path: data/nasdaq100_yen_based_hourly.csv
+
+simulation:
+  amount_start: 0.10
+  amount_end: 0.60
+  amount_step: 0.10
+  samples_per_year: 150
+  seed: null
+  gui: false
+  result_dir: ./result_temp
+
+trading:
+  initial_balance: 50000000
+  basic_lot_size_fintokei: 21
+  bankruptcy_drawdown_rate: 0.10
+  profit_target_rate: 0.14
+  hours_per_bar: 1
